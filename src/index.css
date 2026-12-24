@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme='day'] {
+  --bg-canvas: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #eeece4;
+  --bg-overlay: rgba(247, 246, 242, 0.92);
+  --text-primary: #1b211e;
+  --text-secondary: #4e5953;
+  --text-muted: #6f7a74;
+  --accent: #14533c;
+  --accent-hover: #0e3f2d;
+  --accent-soft: #e6efe9;
+  --accent-contrast: #ffffff;
+  --gold: #a67c32;
+  --gold-soft: #f5eedf;
+  --border: #e3dfd4;
+  --border-strong: #cfc8b8;
+  --highlight-ayah: #edf5ef;
+  --highlight-ayah-border: #14533c;
+  --shadow-soft: 0 2px 12px rgba(27, 33, 30, 0.05);
+  color-scheme: light;
+}
+
+html[data-theme='sepia'] {
+  --bg-canvas: #f2e7d3;
+  --bg-surface: #f8f0e0;
+  --bg-surface-muted: #e6d6bc;
+  --bg-overlay: rgba(242, 231, 211, 0.94);
+  --text-primary: #2c2117;
+  --text-secondary: #594635;
+  --text-muted: #76604b;
+  --accent: #1e5641;
+  --accent-hover: #164030;
+  --accent-soft: #e0e3d1;
+  --accent-contrast: #fbf6ec;
+  --gold: #9a6e24;
+  --gold-soft: #ebdcc1;
+  --border: #d7c4a3;
+  --border-strong: #bfa67e;
+  --highlight-ayah: #e4e1c8;
+  --highlight-ayah-border: #1e5641;
+  --shadow-soft: 0 2px 12px rgba(44, 33, 23, 0.06);
+  color-scheme: light;
+}
+
+html[data-theme='night'] {
+  --bg-canvas: #11161c;
+  --bg-surface: #182028;
+  --bg-surface-muted: #202a35;
+  --bg-overlay: rgba(17, 22, 28, 0.92);
+  --text-primary: #ebe7de;
+  --text-secondary: #b4b9be;
+  --text-muted: #84909b;
+  --accent: #56b48e;
+  --accent-hover: #6ac4a0;
+  --accent-soft: #1a2e2a;
+  --accent-contrast: #0d1714;
+  --gold: #d4b06a;
+  --gold-soft: #27241b;
+  --border: #26313d;
+  --border-strong: #374555;
+  --highlight-ayah: #1c2c2a;
+  --highlight-ayah-border: #56b48e;
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+}
+
+html[data-theme='amoled'] {
+  --bg-canvas: #000000;
+  --bg-surface: #0c0f0d;
+  --bg-surface-muted: #151a17;
+  --bg-overlay: rgba(0, 0, 0, 0.94);
+  --text-primary: #e4e0d5;
+  --text-secondary: #a8aba5;
+  --text-muted: #787d76;
+  --accent: #5cc49a;
+  --accent-hover: #73d2ac;
+  --accent-soft: #10241c;
+  --accent-contrast: #04100b;
+  --gold: #d8b570;
+  --gold-soft: #1d1a12;
+  --border: #1e2420;
+  --border-strong: #2f3832;
+  --highlight-ayah: #0f2019;
+  --highlight-ayah-border: #5cc49a;
+  --shadow-soft: none;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-quran {
+  font-family: 'Amiri Quran', 'Scheherazade New', serif;
+  font-feature-settings: 'liga' 1, 'calt' 1, 'mark' 1, 'mkmk' 1;
+}
+
+.font-display-quran {
+  font-family: 'Scheherazade New', 'Amiri Quran', serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Smooth sheet animation */
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-in {
+  animation: fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-up,
+  .animate-fade-in {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Subtle custom range input */
+input[type='range'].theme-range {
+  accent-color: var(--accent);
+}
